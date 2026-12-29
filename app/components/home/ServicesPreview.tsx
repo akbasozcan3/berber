@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { Scissors, Sparkles, Droplets, Crown, ArrowRight, Calendar } from "lucide-react";
 import { api, type Service } from "@/lib/api/client";
@@ -71,6 +72,19 @@ export default function ServicesPreview({ initialServices = [] }: ServicesPrevie
                   <span className="absolute top-4 right-4 text-[8px] font-bold tracking-[0.25em] uppercase bg-black text-white px-2.5 py-1 rounded-sm">
                     Popüler
                   </span>
+                )}
+
+                {s.image && (
+                  <div className="relative -mx-8 -mt-8 mb-6 aspect-[16/10] overflow-hidden rounded-t-sm">
+                    <Image
+                      src={s.image}
+                      alt={s.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                      quality={75}
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
                 )}
 
                 <div className="flex items-start justify-between mb-8">

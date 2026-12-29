@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { api, type PageContent } from "@/lib/api/client";
@@ -24,8 +25,16 @@ export default function AboutBanner() {
       <div className="absolute top-0 left-0 right-0 h-px bg-white/[0.06]" />
       <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch">
         <div className="relative w-full h-full min-h-[400px] lg:min-h-[520px] overflow-hidden group">
-          <div className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-[1.8s] group-hover:scale-105"
-            style={{ backgroundImage: `url('${page?.heroImage || "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1200&auto=format&fit=crop"}')` }} />
+          <div className="absolute inset-0 transition-transform duration-[1.8s] group-hover:scale-105">
+            <Image
+              src={page?.heroImage || "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1200&auto=format&fit=crop"}
+              alt=""
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              quality={75}
+              className="object-cover object-center"
+            />
+          </div>
           <div className="absolute inset-0 bg-black/30" />
         </div>
         <motion.div initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-80px" }}

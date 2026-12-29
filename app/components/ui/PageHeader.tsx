@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 
 interface PageHeaderProps {
@@ -12,10 +13,9 @@ export default function PageHeader({ title, subtitle, breadcrumb, bg }: PageHead
   return (
     <div className="relative pt-[120px] bg-[#0A0A0A] overflow-hidden group">
       {bg && (
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-40 grayscale transition-transform duration-[4s] ease-out group-hover:scale-105"
-          style={{ backgroundImage: `url('${bg}')` }}
-        />
+        <div className="absolute inset-0 opacity-40 grayscale transition-transform duration-[4s] ease-out group-hover:scale-105">
+          <Image src={bg} alt="" fill sizes="100vw" quality={75} preload className="object-cover object-center" />
+        </div>
       )}
 
       <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/60 to-[#0A0A0A]/30 z-0" />

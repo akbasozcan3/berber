@@ -366,16 +366,29 @@ export default function Booking({
                           const sel = formData.serviceId === s.id;
                           return (
                             <div key={s.id} onClick={() => { setFormData({ ...formData, serviceId: s.id }); setErrors({}); }}
-                              className={`p-5 sm:p-6 border rounded-sm cursor-pointer transition-all h-44 relative flex flex-col justify-between ${sel ? "border-white bg-white/[0.03]" : "border-white/[0.06] hover:border-white/20"}`}>
-                              <div className="flex justify-between">
+                              className={`p-5 sm:p-6 border rounded-sm cursor-pointer transition-all h-44 relative flex flex-col justify-between overflow-hidden ${sel ? "border-white bg-white/[0.03]" : "border-white/[0.06] hover:border-white/20"}`}>
+                              {s.image && (
+                                <>
+                                  <Image
+                                    src={s.image}
+                                    alt=""
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 50vw"
+                                    quality={65}
+                                    className="object-cover opacity-20"
+                                  />
+                                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/65 to-black/40" />
+                                </>
+                              )}
+                              <div className="relative z-10 flex justify-between">
                                 <div className={`w-10 h-10 rounded-full border flex items-center justify-center ${sel ? "border-white text-white/60" : "border-white/10 text-white/50"}`}><Icon size={16} /></div>
                                 <span className="text-xs font-mono text-white/30">{s.duration} dk</span>
                               </div>
-                              <div>
+                              <div className="relative z-10">
                                 <h4 className={`text-base font-serif ${sel ? "text-white/60" : "text-white"}`}>{s.name}</h4>
                                 <p className="text-white/40 text-xs mt-1 line-clamp-1">{s.description}</p>
                               </div>
-                              <span className="absolute bottom-6 right-6 font-serif text-lg text-white/60">₺{s.price}</span>
+                              <span className="absolute bottom-6 right-6 z-10 font-serif text-lg text-white/60">₺{s.price}</span>
                             </div>
                           );
                         })}

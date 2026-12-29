@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowLeft, CalendarCheck } from "lucide-react";
 import type { HeroSlide } from "@/lib/api/client";
@@ -39,7 +40,9 @@ export default function HeroSlider({ initialSlides }: HeroSliderProps) {
     <section className="relative w-full" style={{ height: "100dvh", minHeight: 520 }}>
       <AnimatePresence mode="sync">
         <motion.div key={cur} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1.2 }}
-          className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${s.image}')` }} />
+          className="absolute inset-0">
+          <Image src={s.image} alt="" fill sizes="100vw" quality={75} preload={cur === 0} className="object-cover object-center" />
+        </motion.div>
       </AnimatePresence>
       <div className="absolute inset-0 bg-black/60" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />

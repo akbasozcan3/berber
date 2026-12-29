@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Scissors, Sparkles, Droplets, Crown } from "lucide-react";
 import Link from "next/link";
 import { api, type Service } from "@/lib/api/client";
@@ -9,6 +10,7 @@ import { usePublicSettings } from "@/lib/context/PublicSettingsContext";
 import SectionTitle from "@/components/ui/SectionTitle";
 
 const ICONS = [Scissors, Sparkles, Droplets, Crown];
+const EMPTY_SERVICES: Service[] = [];
 
 interface ServicesProps {
   showHeading?: boolean;
@@ -19,7 +21,7 @@ interface ServicesProps {
 export default function Services({
   showHeading = true,
   theme = "dark",
-  initialServices = [],
+  initialServices = EMPTY_SERVICES,
 }: ServicesProps) {
   const [services, setServices] = useState<Service[]>(initialServices);
   const [loading, setLoading] = useState(initialServices.length === 0);
@@ -27,6 +29,8 @@ export default function Services({
   const isLight = theme === "light";
 
   useEffect(() => {
+    if (initialServices.length > 0) return;
+
     api
       .getServices()
       .then((data) => setServices(data))
@@ -126,6 +130,19 @@ export default function Services({
                     >
                       Popüler
                     </span>
+                  )}
+
+                  {service.image && (
+                    <div className="relative -mx-7 -mt-7 mb-6 aspect-[16/10] overflow-hidden rounded-t-2xl md:-mx-8 md:-mt-8">
+                      <Image
+                        src={service.image}
+                        alt={service.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        quality={75}
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
                   )}
 
                   <div className="mb-6">

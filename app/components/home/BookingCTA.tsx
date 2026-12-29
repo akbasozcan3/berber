@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone, Scissors } from "lucide-react";
 import { usePublicSettings } from "@/lib/context/PublicSettingsContext";
@@ -28,12 +29,18 @@ export default function BookingCTA({ initialServices = [] }: BookingCTAProps) {
   return (
     <section className="relative py-0 bg-black overflow-hidden">
       <div className="absolute top-0 left-0 right-0 h-px bg-white/[0.06]" />
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15"
-        style={{
-          backgroundImage: `url('${settings.homeBookingCtaBanner}')`,
-        }}
-      />
+      {settings.homeBookingCtaBanner && (
+        <div className="absolute inset-0 opacity-15">
+          <Image
+            src={settings.homeBookingCtaBanner}
+            alt=""
+            fill
+            sizes="100vw"
+            quality={75}
+            className="object-cover object-center"
+          />
+        </div>
+      )}
       <div className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/60" />
 
       <div className="relative z-10 container mx-auto px-6 lg:px-14 py-28">

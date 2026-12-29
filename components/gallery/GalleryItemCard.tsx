@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { CirclePlay } from "lucide-react";
 import InstagramIcon from "@/components/icons/InstagramIcon";
 import type { GalleryImage } from "@/lib/api/client";
@@ -33,9 +34,13 @@ export default function GalleryItemCard({
   const inner = (
     <>
       {displayUrl ? (
-        <div
-          className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105`}
-          style={{ backgroundImage: `url('${displayUrl}')` }}
+        <Image
+          src={displayUrl}
+          alt={item.title}
+          fill
+          unoptimized
+          loading="lazy"
+          className="object-cover object-center transition-transform duration-[1.5s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
         />
       ) : (
         <div className="absolute inset-0 bg-[#1a1a1a] flex items-center justify-center">
