@@ -2,7 +2,6 @@
 
 import { Menu } from "lucide-react";
 import NotificationBell from "../NotificationBell";
-import Avatar from "../ui/Avatar";
 import Button from "../ui/Button";
 import { useAdminSession } from "@/lib/context/AdminSessionContext";
 
@@ -26,12 +25,9 @@ export default function Header({ onMenuClick }: HeaderProps) {
 
         <div className="flex items-center gap-2">
           <NotificationBell />
-          <div className="hidden sm:flex items-center gap-3 ml-2 pl-4 border-l border-white/[0.06]">
-            <Avatar name={displayName} size="sm" />
-            <div className="hidden md:block">
-              <p className="text-sm font-medium text-[#F8F8F8]">{displayName}</p>
-              <p className="text-xs text-[#71717A]">Yönetici</p>
-            </div>
+          <div className="hidden md:block ml-2 pl-4 border-l border-white/[0.06]">
+            <p className="text-sm font-medium text-[#F8F8F8]">{displayName}</p>
+            <p className="text-xs text-[#71717A]">Yönetici</p>
           </div>
         </div>
       </div>

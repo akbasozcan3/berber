@@ -24,7 +24,6 @@ import {
   Layout,
 } from "lucide-react";
 import { cn } from "@/lib/admin/cn";
-import Avatar from "../ui/Avatar";
 import { api } from "@/lib/api/client";
 import { adminApi } from "@/lib/api/admin";
 import { businessInitials } from "@/lib/utils/brand";
@@ -124,20 +123,12 @@ export default function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose
       </nav>
 
       <div className={cn("p-3 border-t border-white/[0.06] space-y-1", collapsed && "px-2")}>
-        <div
-          className={cn(
-            "flex items-center gap-3 px-3 py-2.5 rounded-2xl",
-            collapsed && "justify-center px-2"
-          )}
-        >
-          <Avatar name={displayName} size="sm" />
-          {!collapsed && (
-            <div className="min-w-0">
-              <p className="text-sm font-medium text-[#F8F8F8] truncate">{displayName}</p>
-              <p className="text-xs text-[#71717A]">Admin</p>
-            </div>
-          )}
-        </div>
+        {!collapsed && (
+          <div className="px-3 py-2.5 rounded-2xl min-w-0">
+            <p className="text-sm font-medium text-[#F8F8F8] truncate">{displayName}</p>
+            <p className="text-xs text-[#71717A]">Admin</p>
+          </div>
+        )}
         <button
           onClick={handleLogout}
           className={cn(
