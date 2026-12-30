@@ -1,6 +1,7 @@
 import { seedDatabase } from "@/lib/db/seed";
 import { initDatabase } from "@/lib/db";
 import { runSettingsMigrations } from "@/lib/db/settings-migrations";
+import { ensure2027ServiceMenu } from "@/lib/db/service-menu-2027";
 
 let seeding: Promise<void> | null = null;
 
@@ -17,6 +18,7 @@ export async function ensureDb() {
 
   await initDatabase();
   await runSettingsMigrations();
+  await ensure2027ServiceMenu();
 
   // Serverless: never seed per request — exhausts Postgres connection limits.
   if (process.env.VERCEL && process.env.RUN_DB_SEED !== "true") return;
