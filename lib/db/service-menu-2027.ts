@@ -7,6 +7,7 @@ const ACTIVATED_KEY = "service_menu_2027_activated";
 const EFFECTIVE_DATE = "2027-01-01";
 
 const LEGACY_SERVICE_SLUGS = ["sac-kesimi", "sakal", "sac-sakal", "cocuk", "sac-bakimi", "vip"];
+const LEGACY_SERVICE_NAMES = ["klasik sac kesimi", "sakal tasarimi", "vip deneyim"];
 
 const MENU_2027 = [
   {
@@ -132,6 +133,22 @@ function istanbulDate() {
   return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
+function normalizeServiceName(name: string) {
+  return name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("tr-TR")
+    .replace(/ı/g, "i")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+const REPLACED_SERVICE_NAMES = new Set([
+  ...MENU_2027.map((service) => normalizeServiceName(service.name)),
+  ...LEGACY_SERVICE_NAMES,
+]);
+
 async function prepareMenu() {
   const prepared = await db.select().from(settings).where(eq(settings.key, PREPARED_KEY)).limit(1);
   if (prepared[0]) return;
@@ -167,7 +184,17 @@ async function activateMenu() {
 
   await db.transaction(async (tx) => {
     await tx.update(services).set({ enabled: true }).where(inArray(services.slug, MENU_2027.map((item) => item.slug)));
-    await tx.update(services).set({ enabled: false }).where(inArray(services.slug, LEGACY_SERVICE_SLUGS));
+    const existingServices = await tx.select({ id: services.id, slug: services.slug, name: services.name }).from(services);
+    const replacedIds = existingServices
+      .filter(
+        (service) =>
+          !MENU_2027.some((menuItem) => menuItem.slug === service.slug) &&
+          (LEGACY_SERVICE_SLUGS.includes(service.slug) || REPLACED_SERVICE_NAMES.has(normalizeServiceName(service.name)))
+      )
+      .map((service) => service.id);
+    if (replacedIds.length > 0) {
+      await tx.update(services).set({ enabled: false }).where(inArray(services.id, replacedIds));
+    }
     await tx.insert(settings).values({ key: ACTIVATED_KEY, value: "1" }).onConflictDoNothing();
   });
 }
