@@ -26,7 +26,6 @@ import {
 import { cn } from "@/lib/admin/cn";
 import { api } from "@/lib/api/client";
 import { adminApi } from "@/lib/api/admin";
-import { businessInitials } from "@/lib/utils/brand";
 import { useAdminSession } from "@/lib/context/AdminSessionContext";
 
 const menuItems = [
@@ -79,18 +78,23 @@ export default function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose
   const sidebarContent = (
     <div className="flex flex-col h-full">
       <div className={cn("p-5 border-b border-white/[0.06]", collapsed && "px-3")}>
-        <Link href="/admin" className="flex items-center gap-3" onClick={onMobileClose}>
-          <div className="w-10 h-10 rounded-2xl bg-[#D4AF37] flex items-center justify-center flex-shrink-0">
-            <span className="text-[#090909] font-bold text-sm">
-              {businessInitials(businessName)}
-            </span>
-          </div>
+        <Link
+          href="/admin"
+          className={cn("flex flex-col gap-1", collapsed && "items-center")}
+          onClick={onMobileClose}
+        >
           {!collapsed && (
             <div>
               <p className="text-[#F8F8F8] font-semibold text-sm tracking-wide line-clamp-1">{businessName}</p>
               <p className="text-[#71717A] text-[10px] tracking-widest uppercase">Yönetim Paneli</p>
             </div>
           )}
+          <p
+            title="Bu yönetim paneli wesweb.com.tr tarafından yapılmıştır."
+            className={cn("text-[8px] leading-3 text-[#71717A] tracking-wide", collapsed && "text-center")}
+          >
+            {collapsed ? "wesweb" : "Bu yönetim paneli wesweb.com.tr tarafından yapılmıştır."}
+          </p>
         </Link>
       </div>
 
