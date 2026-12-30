@@ -89,12 +89,20 @@ export default function Sidebar({ collapsed, onToggle, mobileOpen, onMobileClose
               <p className="text-[#71717A] text-[10px] tracking-widest uppercase">Yönetim Paneli</p>
             </div>
           )}
-          <p
-            title="Bu yönetim paneli wesweb.com.tr tarafından yapılmıştır."
-            className={cn("text-[8px] leading-3 text-[#71717A] tracking-wide", collapsed && "text-center")}
-          >
-            {collapsed ? "wesweb" : "Bu yönetim paneli wesweb.com.tr tarafından yapılmıştır."}
-          </p>
+          <div className={cn("mt-3 border-t border-white/[0.06] pt-2.5", collapsed && "mt-0 border-0 pt-0")}>
+            {!collapsed && (
+              <p className="text-[9px] leading-4 tracking-wide text-white/40">Bu yönetim paneli</p>
+            )}
+            <p
+              title="Bu yönetim paneli wesweb.com.tr tarafından yapılmıştır."
+              className={cn("text-[11px] leading-4", collapsed && "text-center")}
+            >
+              <span className="font-serif italic tracking-wide text-[#D4AF37]">
+                {collapsed ? "wesweb" : "wesweb.com.tr"}
+              </span>
+              {!collapsed && <span className="ml-1 text-[10px] text-white/50">tarafından yapılmıştır.</span>}
+            </p>
+          </div>
         </Link>
       </div>
 
