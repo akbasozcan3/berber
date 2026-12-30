@@ -208,13 +208,6 @@ export default function ServicesPage() {
         }
       />
 
-      {services.some((service) => service.slug.endsWith("-2027") && !service.enabled) && (
-        <div className="mb-6 rounded-2xl border border-[#D4AF37]/20 bg-[#D4AF37]/[0.06] px-5 py-4 text-sm text-[#E7D39A]">
-          2027 fiyat listesi hazırlandı. Görselde belirtilen geçerlilik tarihi olan 1 Ocak 2027’de otomatik olarak
-          yayına alınacak; o zamana kadar mevcut hizmetler aktif kalacak.
-        </div>
-      )}
-
       <Card className="mb-6">
         <h3 className="text-base font-semibold text-[#F8F8F8] mb-4">Yeni Hizmet Ekle</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
