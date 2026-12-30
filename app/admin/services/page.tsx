@@ -1,16 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { CheckCircle, Clock, Plus, Save, Trash2, XCircle } from "lucide-react";
 import PageHeader from "@/components/admin/ui/PageHeader";
 import Card from "@/components/admin/ui/Card";
-import Badge from "@/components/admin/ui/Badge";
 import Toggle from "@/components/admin/ui/Toggle";
 import Button from "@/components/admin/ui/Button";
 import Input from "@/components/admin/ui/Input";
-import ImageUpload from "@/components/admin/ui/ImageUpload";
 import { adminApi, type AdminService } from "@/lib/api/admin";
 import { formatCurrency } from "@/lib/admin/utils";
 
@@ -19,7 +16,6 @@ type ServiceDraft = {
   description: string;
   duration: string;
   price: string;
-  image: string;
 };
 
 function toDrafts(list: AdminService[]): Record<number, ServiceDraft> {
@@ -31,7 +27,6 @@ function toDrafts(list: AdminService[]): Record<number, ServiceDraft> {
         description: item.description,
         duration: String(item.duration),
         price: String(item.price),
-        image: item.image || "",
       },
     ])
   );
@@ -94,7 +89,6 @@ export default function ServicesPage() {
         description: d.description,
         duration: Number(d.duration),
         price,
-        image: d.image || null,
       });
       await load();
       showToast(true, label || `${d.name} kaydedildi · site fiyatı güncellendi.`);
@@ -118,7 +112,6 @@ export default function ServicesPage() {
           description: d.description,
           duration: Number(d.duration),
           price,
-          image: d.image || null,
         });
       }
       await load();
@@ -176,7 +169,7 @@ export default function ServicesPage() {
     setDrafts((prev) => ({
       ...prev,
       [id]: {
-        ...(prev[id] ?? { name: "", description: "", duration: "", price: "", image: "" }),
+        ...(prev[id] ?? { name: "", description: "", duration: "", price: "" }),
         [field]: value,
       },
     }));
@@ -297,22 +290,6 @@ export default function ServicesPage() {
             transition={{ delay: i * 0.05 }}
           >
             <Card hover padding="none" className="overflow-hidden">
-              {service.image && (
-                <div className="relative h-40">
-                  <Image
-                    src={service.image}
-                    alt={service.name}
-                    fill
-                    className="object-cover"
-                    unoptimized={true}
-                  />
-                  {service.popular && (
-                    <div className="absolute top-3 left-3">
-                      <Badge label="Popüler" variant="gold" />
-                    </div>
-                  )}
-                </div>
-              )}
               <div className="p-5">
                 <h3 className="text-base font-semibold text-[#F8F8F8]">{service.name}</h3>
                 <p className="text-sm text-[#71717A] mt-1 line-clamp-2">{service.description}</p>
@@ -372,13 +349,6 @@ export default function ServicesPage() {
                       onChange={(e) => setDraftField(service.id, "price", e.target.value)}
                     />
                   </div>
-                  <ImageUpload
-                    label="Hizmet Görseli"
-                    folder="services"
-                    value={drafts[service.id]?.image || ""}
-                    onChange={(url) => setDraftField(service.id, "image", url)}
-                    previewHeightClass="h-36"
-                  />
                   <Button
                     variant="primary"
                     className="w-full"
